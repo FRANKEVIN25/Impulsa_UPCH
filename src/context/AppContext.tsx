@@ -27,6 +27,13 @@ function useAppState() {
     visible: true,
   });
   const [toast, setToast] = useState("");
+  const [ghost, setGhost] = useState<{
+    prompt: string;
+    context: string;
+  } | null>(null);
+  function askGhost(prompt = "", context = "") {
+    setGhost({ prompt, context });
+  }
   function notify(message: string) {
     setToast(message);
   }
@@ -48,6 +55,9 @@ function useAppState() {
     toast,
     setToast,
     notify,
+    ghost,
+    setGhost,
+    askGhost,
   };
 }
 const AppContext = createContext<ReturnType<typeof useAppState> | null>(null);

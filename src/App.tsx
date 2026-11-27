@@ -3,6 +3,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import Layout from "./components/Layout";
 import Auth, { Welcome } from "./pages/Auth";
 import Home from "./pages/Home";
+import { GhostLauncher } from "./components/Ghost";
 const Profile = lazy(() => import("./pages/Profile"));
 const Offers = lazy(() => import("./pages/Offers"));
 const Simulator = lazy(() => import("./pages/Simulator"));
@@ -57,6 +58,7 @@ export default function App() {
           />
         </Routes>
       </Suspense>
+      <GhostLauncher />
     </>
   );
 }

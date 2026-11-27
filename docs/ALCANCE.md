@@ -32,7 +32,7 @@ Los ejemplos del archivo Figma se conservan como demostración, incluyendo el pe
 
 Las ofertas y el foro están basados en contenido de ejemplo. Las empresas no han publicado convocatorias a través de esta aplicación. Una postulación únicamente agrega un identificador al estado local.
 
-Los resultados del simulador no son puntuaciones de empleabilidad. Se cuenta la extensión de las respuestas y se ofrecen recordatorios generales; no se analiza su veracidad, calidad profesional, voz o imagen.
+Los resultados del simulador no son puntuaciones de empleabilidad. Se revisan señales de contexto, acción, resultado y términos relacionados con las habilidades del puesto, además de la extensión. No se analiza su veracidad, calidad profesional, voz o imagen. El banco de preguntas y los cambios posteriores se detallan en [MEJORAS_ENTREVISTAS.md](MEJORAS_ENTREVISTAS.md).
 
 El PDF se crea con una plantilla local; puede tener una distribución distinta de la vista previa HTML. El contenido del PDF sí se deriva de los campos del asistente y las experiencias seleccionadas. Puede ocupar varias páginas. El exportador PDF usa las fuentes estándar de PDF y está preparado para español y alfabeto latino; escrituras como chino, árabe o emoji requieren incorporar otras fuentes.
 

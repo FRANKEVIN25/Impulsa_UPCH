@@ -1,5 +1,5 @@
-import { useEffect, useRef, useId } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useId, cloneElement, isValidElement } from "react";
+import type { ReactNode, ReactElement } from "react";
 import { X, ArrowLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 export const asset = (name: string) =>
@@ -171,10 +171,16 @@ export function Field({
   label: string;
   children: ReactNode;
 }) {
+  const labelId = useId();
   return (
     <label className="field">
-      <span>{label}</span>
-      {children}
+      <span id={labelId}>{label}</span>
+      {isValidElement(children)
+        ? cloneElement(
+            children as ReactElement<{ "aria-labelledby"?: string }>,
+            { "aria-labelledby": labelId },
+          )
+        : children}
     </label>
   );
 }

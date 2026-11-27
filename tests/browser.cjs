@@ -15,7 +15,10 @@ const { spawn } = require("child_process");
   });
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({
+      headless: true,
+      channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+    });
     const page = await browser.newPage({
       viewport: { width: 1440, height: 1000 },
     });
@@ -167,7 +170,7 @@ const { spawn } = require("child_process");
     console.log("PASS settings persistence");
     await go("asistente");
     await button("Mejora mi CV");
-    await page.getByText(/Para mejorar tu CV, elige una práctica/).waitFor();
+    await page.getByText(/Para tu CV de/).waitFor();
     await go("");
     console.log("PASS Ghost navigation regression");
     await page.setViewportSize({ width: 390, height: 844 });

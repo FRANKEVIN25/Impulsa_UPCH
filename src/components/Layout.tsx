@@ -10,7 +10,7 @@ import {
   Home,
   UserRound,
   BriefcaseBusiness,
-  AudioLines,
+  MessageSquareText,
   MessagesSquare,
   CalendarDays,
   FileUser,
@@ -24,18 +24,23 @@ import {
 } from "lucide-react";
 import { Brand, Modal, asset } from "./UI";
 import { useApp } from "../context/AppContext";
+import { useStorageError } from "../hooks/useLocalState";
+import { downloadJson } from "../utils/download";
+import { localBackup } from "../hooks/useLocalState";
 const links = [
   ["", "Inicio", Home, "aa8ae.svg"],
   ["perfil", "Mi perfil", UserRound, "d6333.svg"],
   ["ofertas", "Ofertas", BriefcaseBusiness, "78cc7.svg"],
-  ["simulador", "Simulador", AudioLines, "c03a7.svg"],
+  ["simulador", "Simulador", MessageSquareText, "c03a7.svg"],
   ["foro", "Foro", MessagesSquare, "b0133.svg"],
   ["calendario", "Calendario", CalendarDays, "79b9a.svg"],
   ["cv", "Genera tu CV", FileUser, "b7ca7.svg"],
   ["experiencia", "Experiencia", Shapes, "a4d5a.svg"],
+  ["asistente", "Ghost, asistente", Sparkles, "87784.png"],
   ["configuracion", "Configuración", Settings, "8cabf.svg"],
 ] as const;
 export default function Layout() {
+  const storageError = useStorageError();
   const [open, setOpen] = useState(false),
     [notifications, setNotifications] = useState(false);
   const { profile, toast, setToast, applications } = useApp();
@@ -150,6 +155,19 @@ export default function Layout() {
         </Modal>
       )}
       <main className="workspace" id="main-content">
+        {storageError && (
+          <div className="storage-warning" role="alert">
+            {storageError}
+            <button
+              className="btn secondary small"
+              onClick={() =>
+                downloadJson(localBackup(), "impulsa-respaldo.json")
+              }
+            >
+              Exportar copia
+            </button>
+          </div>
+        )}
         <Outlet />
       </main>
       <nav className="bottom-nav" aria-label="Navegación rápida">

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Eye,
@@ -31,10 +31,10 @@ export function Welcome() {
         </div>
         <div className="welcome-actions">
           <Link className="btn dark full" to="/acceso">
-            Comenzar <ArrowRight size={18} />
+            Ingresar a mi espacio <ArrowRight size={18} />
           </Link>
           <Link to="/acceso?modo=registro" className="underlink">
-            ¿No tienes una cuenta?
+            Crear un perfil local
           </Link>
           <Link to="/app" className="text-button">
             Explorar demostración →
@@ -65,8 +65,13 @@ export default function Auth() {
     [error, setError] = useState(""),
     [recovery, setRecovery] = useState(false),
     [sent, setSent] = useState(false);
-  const { setProfile } = useApp();
+  const { profile, setProfile } = useApp();
   const nav = useNavigate();
+  useEffect(() => {
+    setRecovery(false);
+    setSent(false);
+    setError("");
+  }, [register]);
   return (
     <main className="auth-layout" id="main-content">
       <aside>
@@ -105,16 +110,46 @@ export default function Auth() {
                 : "Inicia sesión en tu cuenta para continuar."}
           </p>
           <div className="info">
-            Modo demostración: no se crean cuentas ni se autentican
-            credenciales.
+            Demostración local: registro crea un perfil en este navegador;
+            ingreso retoma ese perfil; explorar muestra el espacio con los datos
+            disponibles. No hay cuentas verificadas ni sincronización.
+          </div>
+          {register && (
+            <p className="field-hint">
+              Este navegador tiene un solo espacio local. El registro actualiza
+              su nombre, correo y carrera; conserva los demás borradores.
+            </p>
+          )}
+          <div className="access-choices">
+            <Link className={!register ? "active" : ""} to="/acceso">
+              Retomar mi perfil
+            </Link>
+            <Link
+              className={register ? "active" : ""}
+              to="/acceso?modo=registro"
+            >
+              Crear perfil local
+            </Link>
+            <Link to="/app">Explorar demo</Link>
           </div>
           <form
+            key={`${register}-${recovery}`}
             onSubmit={(e) => {
               e.preventDefault();
               setError("");
               const data = new FormData(e.currentTarget);
               if (recovery) {
                 setSent(true);
+                return;
+              }
+              if (
+                !register &&
+                String(data.get("email")).trim().toLowerCase() !==
+                  profile.email.trim().toLowerCase()
+              ) {
+                setError(
+                  "Este navegador conserva un perfil con otro correo. Usa el correo de tu perfil local, crea un perfil local o explora la demostración.",
+                );
                 return;
               }
               if (
@@ -156,6 +191,7 @@ export default function Auth() {
                 type="email"
                 placeholder="Ingrese correo institucional"
                 aria-label="Correo institucional"
+                defaultValue={register ? "" : profile.email}
                 required
               />
             </label>
@@ -258,6 +294,15 @@ export default function Auth() {
           <small className="muted">
             Las contraseñas no se guardan ni se envían.
           </small>
+          <details className="field-example">
+            <summary>¿Puedo ingresar con Google institucional?</summary>
+            <p>
+              El ingreso con Google requiere una cuenta institucional conectada
+              y un servidor que valide la identidad. En esta demostración puedes
+              usar «Entrar a la demostración» sin compartir credenciales de
+              Google.
+            </p>
+          </details>
         </div>
       </section>
     </main>

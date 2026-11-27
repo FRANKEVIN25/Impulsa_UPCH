@@ -11,7 +11,7 @@ export const initialProfile = {
   availability: "Medio tiempo",
   modality: "Híbrido",
 };
-export const jobs = [
+const technologyJobs = [
   {
     id: 1,
     title: "Practicante de desarrollo de software",
@@ -63,6 +63,123 @@ export const jobs = [
     skills: ["Comunicación", "Design Thinking", "Excel"],
     description:
       "Colabora en la investigación y validación de propuestas de innovación junto a un equipo multidisciplinario.",
+  },
+];
+export const jobs = [
+  ...technologyJobs.map((job) => ({
+    ...job,
+    area: "Tecnología",
+    careers: ["Ingeniería Informática", "Ingeniería de Sistemas"],
+    schedule: "Lunes a viernes · 9:00 a 15:00 · 30 h semanales",
+    onsiteDays:
+      job.mode === "Híbrido"
+        ? "Martes y jueves en oficina; lunes, miércoles y viernes remotos."
+        : job.mode === "Remoto"
+          ? "Sin días presenciales."
+          : "Lunes a viernes en la sede indicada.",
+    functions: [
+      job.description,
+      "Documentar los avances y compartir resultados con el equipo.",
+      "Participar en reuniones de seguimiento con una persona supervisora.",
+    ],
+    benefits:
+      "Acompañamiento y aprendizaje en equipo. Subvención por confirmar en una convocatoria real.",
+  })),
+  {
+    id: 5,
+    title: "Practicante de bienestar y psicología",
+    company: "Centro Bienestar · Ejemplo",
+    logo: "4fd6d.png",
+    mode: "Presencial",
+    location: "Lima",
+    age: "Hoy",
+    cycle: 7,
+    area: "Psicología",
+    careers: ["Psicología"],
+    skills: ["Escucha activa", "Comunicación", "Trabajo en equipo"],
+    description:
+      "Apoya actividades de bienestar y organiza materiales psicoeducativos bajo supervisión profesional.",
+    schedule: "Lunes a viernes · 9:00 a 15:00 · 30 h semanales",
+    onsiteDays: "Lunes a viernes en la sede de Lima.",
+    functions: [
+      "Preparar materiales psicoeducativos.",
+      "Apoyar talleres de bienestar bajo supervisión.",
+      "Registrar la participación sin exponer datos personales.",
+    ],
+    benefits:
+      "Supervisión profesional y formación. Condiciones económicas por confirmar.",
+  },
+  {
+    id: 6,
+    title: "Practicante de investigación en biología",
+    company: "Laboratorio Universitario · Ejemplo",
+    logo: "bac51.png",
+    mode: "Híbrido",
+    location: "Lima",
+    age: "Hoy",
+    cycle: 6,
+    area: "Investigación",
+    careers: ["Biología", "Biotecnología", "Farmacia y Bioquímica"],
+    skills: ["Análisis de datos", "Bioseguridad", "Trabajo en equipo"],
+    description:
+      "Colabora en la organización de datos y revisión bibliográfica de proyectos de investigación.",
+    schedule: "Lunes a viernes · 8:00 a 14:00 · 30 h semanales",
+    onsiteDays:
+      "Lunes, miércoles y viernes en laboratorio; martes y jueves remotos.",
+    functions: [
+      "Organizar registros de investigación.",
+      "Revisar literatura científica con la guía del equipo.",
+      "Aplicar protocolos de bioseguridad bajo supervisión.",
+    ],
+    benefits:
+      "Tutoría académica y experiencia en investigación. Subvención por confirmar.",
+  },
+  {
+    id: 7,
+    title: "Practicante de nutrición comunitaria",
+    company: "Programa Comunidad · Ejemplo",
+    logo: "a5e7c.png",
+    mode: "Presencial",
+    location: "Lima",
+    age: "Hace un día",
+    cycle: 7,
+    area: "Salud",
+    careers: ["Nutrición", "Enfermería", "Salud Pública"],
+    skills: ["Educación en salud", "Comunicación", "Excel"],
+    description:
+      "Apoya campañas de educación en salud con orientación de un equipo profesional.",
+    schedule: "Lunes a viernes · 8:00 a 14:00 · 30 h semanales",
+    onsiteDays: "Lunes a viernes en actividades comunitarias programadas.",
+    functions: [
+      "Preparar materiales educativos revisados por profesionales.",
+      "Organizar la logística de talleres.",
+      "Consolidar reportes de participación sin datos sensibles.",
+    ],
+    benefits:
+      "Acompañamiento profesional. Movilidad y subvención por confirmar.",
+  },
+  {
+    id: 8,
+    title: "Practicante de gestión y comunicación",
+    company: "Equipo de Proyectos · Ejemplo",
+    logo: "4fd6d.png",
+    mode: "Remoto",
+    location: "Perú",
+    age: "Hace 2 días",
+    cycle: 6,
+    area: "Gestión",
+    careers: ["Administración", "Comunicación", "Educación"],
+    skills: ["Excel", "Organización", "Comunicación"],
+    description:
+      "Apoya la coordinación de proyectos educativos y su comunicación.",
+    schedule: "Lunes a viernes · 9:00 a 15:00 · 30 h semanales",
+    onsiteDays: "Sin días presenciales.",
+    functions: [
+      "Actualizar cronogramas de proyectos.",
+      "Preparar comunicaciones internas.",
+      "Organizar indicadores y reportes.",
+    ],
+    benefits: "Mentoría y trabajo colaborativo. Subvención por confirmar.",
   },
 ];
 export const initialPosts = [

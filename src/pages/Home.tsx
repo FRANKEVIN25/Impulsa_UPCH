@@ -10,8 +10,18 @@ import {
 import { asset } from "../components/UI";
 import { useApp } from "../context/AppContext";
 import { jobs } from "../data/demo";
+import { jobCompatibility, profileProgress } from "../utils/domain.mjs";
+import { GhostHelp } from "../components/Ghost";
 export default function Home() {
   const { profile, applications, saved, events } = useApp();
+  const progress = profileProgress(profile);
+  const recommended = [...jobs]
+    .sort(
+      (a, b) =>
+        jobCompatibility(b, profile).percent -
+        jobCompatibility(a, profile).percent,
+    )
+    .slice(0, 2);
   return (
     <>
       <div className="home-heading">
@@ -30,15 +40,18 @@ export default function Home() {
         <section className="profile-progress card">
           <div className="section-caption">
             <span>Tu perfil profesional</span>
-            <span className="pill lavender">En progreso</span>
+            <span className="pill lavender">
+              {progress === 100 ? "Datos completos" : "En progreso"}
+            </span>
           </div>
           <div className="progress-content">
             <div
               className="progress-ring"
-              style={{ "--progress": "68%" } as React.CSSProperties}
+              style={{ "--progress": `${progress}%` } as React.CSSProperties}
             >
               <strong>
-                68<span>%</span>
+                {progress}
+                <span>%</span>
               </strong>
             </div>
             <div>
@@ -76,6 +89,10 @@ export default function Home() {
           </Link>
         </section>
       </div>
+      <GhostHelp
+        prompt="¿Cuál puede ser mi siguiente paso para prepararme?"
+        label="Preparar mi siguiente paso con Ghost"
+      />
       <div className="section-heading">
         <h2>Tus próximos pasos</h2>
         <span className="muted">Hechos a tu medida</span>
@@ -117,7 +134,7 @@ export default function Home() {
               Ver todas <ArrowRight size={15} />
             </Link>
           </div>
-          {jobs.slice(0, 2).map((j) => (
+          {recommended.map((j) => (
             <Link
               to={"/app/ofertas?oferta=" + j.id}
               className="compact-job card"

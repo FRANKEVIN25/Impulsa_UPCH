@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { PageTitle, Modal, Field, asset } from "../components/UI";
 import { useApp } from "../context/AppContext";
+import { GhostHelp } from "../components/Ghost";
 export default function Profile() {
   const { profile, setProfile, notify } = useApp();
   const [tab, setTab] = useState("Resumen"),
@@ -22,6 +23,11 @@ export default function Profile() {
         title="Mi perfil"
         subtitle="Haz visible lo que te hace único."
       />
+      <GhostHelp prompt="¿Cómo puedo mejorar mi perfil y elegir mis competencias?" />
+      <p className="field-hint">
+        Los cambios se guardan en este navegador. Puedes exportar una copia
+        completa desde Configuración.
+      </p>
       <section className="profile-banner">
         <img className="profile-ribbon" src={asset("66505.png")} alt="" />
         <div className="profile-avatar">

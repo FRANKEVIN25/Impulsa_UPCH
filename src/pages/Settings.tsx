@@ -14,6 +14,8 @@ import {
 import { PageTitle, Toggle, MenuRow, Modal, Field } from "../components/UI";
 import { useApp } from "../context/AppContext";
 import { downloadJson } from "../utils/download";
+import { localBackup } from "../hooks/useLocalState";
+import { GhostHelp } from "../components/Ghost";
 export default function Settings({ privacy = false }: { privacy?: boolean }) {
   const app = useApp();
   const { profile, settings, setSettings, notify } = app;
@@ -27,19 +29,7 @@ export default function Settings({ privacy = false }: { privacy?: boolean }) {
     notify("Preferencia guardada solo en este navegador.");
   }
   function exportData() {
-    downloadJson(
-      {
-        version: 1,
-        profile,
-        settings,
-        experiences: app.experiences,
-        events: app.events,
-        saved: app.saved,
-        applications: app.applications,
-        posts: app.posts,
-      },
-      "impulsa-datos.json",
-    );
+    downloadJson(localBackup(), "impulsa-datos.json");
   }
   return (
     <div className="settings-page">
@@ -51,6 +41,13 @@ export default function Settings({ privacy = false }: { privacy?: boolean }) {
             : "Personaliza tu experiencia en ImpulsaUPCH."
         }
       />
+      <GhostHelp prompt="¿Cómo se guardan y exportan mis datos?" />
+      <p className="field-hint">
+        Ghost:{" "}
+        {import.meta.env.VITE_AI_MODE === "connected"
+          ? "IA conectada al servidor configurado."
+          : "guía local con reglas y plantillas. La conexión a IA real está preparada y desactivada."}
+      </p>
       {privacy ? (
         <>
           <div className="info">
@@ -87,7 +84,7 @@ export default function Settings({ privacy = false }: { privacy?: boolean }) {
           <div className="card settings-group">
             <MenuRow
               title="Exportar mis datos"
-              detail="Descarga los datos locales en formato JSON."
+              detail="Incluye perfil, CV, experiencias, práctica, conversaciones y preferencias."
               icon={<Download size={19} />}
               onClick={exportData}
             />

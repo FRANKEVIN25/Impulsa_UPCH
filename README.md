@@ -32,19 +32,21 @@ Abre en el celular la dirección **Network** que aparece en la terminal, por eje
 
 ## Qué puedes probar
 
+Las mejoras derivadas de las entrevistas están documentadas en [docs/MEJORAS_ENTREVISTAS.md](docs/MEJORAS_ENTREVISTAS.md): CV con borrador y edición de experiencias, Ghost en todas las secciones, simulador por área, ofertas detalladas y respaldo completo. Se mantiene el modo local; la conexión a IA real queda preparada y desactivada.
+
 - Bienvenida, registro, inicio de sesión y recuperación como flujos de demostración.
 - Inicio con progreso, accesos rápidos y actividad local.
 - Perfil editable: datos, competencias y disponibilidad.
 - Ofertas: búsqueda, filtro remoto, guardadas, coincidencia de habilidades y postulación demo.
-- Simulador: cinco preguntas, respuestas escritas, navegación y resumen con reglas transparentes.
+- Simulador: banco de 30 preguntas por área, sesiones de 5 u 8 preguntas, respuestas escritas o dictadas, ensayo local con cámara y resumen detallado con reglas transparentes.
 - Foro: buscar, filtrar, publicar, dar me gusta y comentar.
 - Calendario: cambiar de mes, seleccionar días, ver detalles, agregar y eliminar eventos.
-- CV: tres pasos, selección de experiencias, vista previa y **descarga real en PDF**, con paginación.
+- CV: tres pasos con continuación del borrador, edición de experiencias dentro del formulario, dos plantillas, fotografía opcional y **descarga real en PDF**, con paginación.
 - Experiencia: agregar, editar, consultar y eliminar proyectos, prácticas y voluntariados.
 - Configuración: interruptores, ayuda, privacidad, exportación JSON y restablecimiento local.
-- Ghost: conversación guiada con respuestas preparadas sobre CV, ofertas y entrevistas.
+- Ghost: orientación local por sección, menú y acceso flotante, conversación persistente y adaptador opcional para conectar IA desde un servidor.
 
-Los cambios se guardan en `localStorage`, únicamente en el navegador usado. El modo incógnito o el borrado de datos del sitio puede eliminarlos. No hay backend, base de datos, sincronización, autenticación real, envío de correos, postulaciones reales ni servicios de IA. Las contraseñas de prueba nunca se guardan ni se envían. Los interruptores representan preferencias locales, no permisos ni seguridad efectiva.
+Los cambios se guardan en `localStorage`, únicamente en el navegador usado. El modo incógnito o el borrado de datos del sitio puede eliminarlos. En el modo local no hay base de datos, sincronización, autenticación real, envío de correos, postulaciones reales ni llamadas a servicios de IA. El servidor opcional de Ghost permanece desactivado hasta configurarlo expresamente. Las contraseñas de prueba nunca se guardan ni se envían. Los interruptores representan preferencias locales, no permisos ni seguridad efectiva. La exportación incluye los borradores de CV y entrevista y las conversaciones de Ghost.
 
 ## Organización
 

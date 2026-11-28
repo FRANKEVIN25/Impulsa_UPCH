@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Heart, MessageCircle, Search, Plus, Send } from "lucide-react";
 import { PageTitle, Modal, Field, Empty, asset } from "../components/UI";
 import { useApp } from "../context/AppContext";
+import { GhostHelp } from "../components/Ghost";
 export default function Forum() {
   const { posts, setPosts, profile, notify } = useApp();
   const [query, setQuery] = useState(""),
@@ -27,6 +28,14 @@ export default function Forum() {
             <Plus size={17} /> Publicar
           </button>
         }
+      />
+      <div className="info">
+        Comunidad de ejemplo. Tus publicaciones y comentarios son visibles solo
+        en este navegador; las otras personas no los reciben.
+      </div>
+      <GhostHelp
+        prompt="¿Quién ve mis publicaciones y cómo puedo pedir ayuda en el foro?"
+        label="Visibilidad y ayuda con Ghost"
       />
       <div className="search-box">
         <Search size={19} />
@@ -175,7 +184,11 @@ export default function Forum() {
                 rows={5}
               />
             </Field>
-            <p className="muted">Solo se publica en tu demostración local.</p>
+            <p className="muted">
+              Visibilidad: solo tu demostración local. Para pedir orientación,
+              usa un título concreto y describe tu duda; esta versión no envía
+              consultas a otras personas.
+            </p>
             <button className="btn full">Publicar</button>
           </form>
         </Modal>

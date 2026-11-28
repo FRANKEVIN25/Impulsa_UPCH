@@ -9,6 +9,7 @@ import {
 import { PageTitle, Modal, Field, Empty } from "../components/UI";
 import { useApp } from "../context/AppContext";
 import { calendarDays } from "../utils/domain.mjs";
+import { GhostHelp } from "../components/Ghost";
 export default function Calendar() {
   const { events, setEvents, notify } = useApp();
   const [month, setMonth] = useState(new Date(2026, 10, 1)),
@@ -43,6 +44,7 @@ export default function Calendar() {
           </button>
         }
       />
+      <GhostHelp prompt="Ayúdame a organizar mi preparación para una entrevista" />
       <div className="info">
         Eventos de ejemplo · Puedes agregar tus propios recordatorios locales.
       </div>

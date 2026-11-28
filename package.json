@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/domain.test.mjs",
+    "test": "node --test tests/domain.test.mjs tests/assistant.test.mjs",
+    "dev:ai": "node --env-file-if-exists=.env server/assistant.mjs",
     "format": "prettier --write src tests *.json *.ts *.html docs/*.md README.md",
-    "test:browser": "node tests/browser.cjs"
+    "test:browser": "node tests/browser.cjs",
+    "test:improvements": "node tests/improvements.cjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.5",

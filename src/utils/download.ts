@@ -20,6 +20,8 @@ export type CVData = {
   cycle: string;
   skills: string;
   languages: string;
+  template?: string;
+  photo?: string;
 };
 export async function downloadCV(
   cv: CVData,
@@ -36,11 +38,17 @@ export async function downloadCV(
   const margin = 20,
     width = 170;
   let y = 23;
-  const text = (value: string, size = 11, bold = false, color = "#242230") => {
+  const text = (
+    value: string,
+    size = 11,
+    bold = false,
+    color = "#242230",
+    lineWidth = width,
+  ) => {
     doc.setFont("helvetica", bold ? "bold" : "normal");
     doc.setFontSize(size);
     doc.setTextColor(color);
-    const lines = doc.splitTextToSize(value || "—", width) as string[];
+    const lines = doc.splitTextToSize(value || "—", lineWidth) as string[];
     for (const line of lines) {
       if (y > 277) {
         doc.addPage();
@@ -57,10 +65,18 @@ export async function downloadCV(
       y = 23;
     }
     y += 4;
-    text(title, 12, true, "#6554ba");
+    text(title, 12, true, cv.template === "modern" ? "#6554ba" : "#242230");
   };
-  text(cv.name, 23, true);
-  text([cv.email, cv.phone, cv.location].filter(Boolean).join(" | "), 10);
+  if (cv.photo) doc.addImage(cv.photo, "JPEG", 165, 20, 25, 25);
+  text(cv.name, 23, true, "#242230", cv.photo ? 135 : width);
+  text(
+    [cv.email, cv.phone, cv.location].filter(Boolean).join(" | "),
+    10,
+    false,
+    "#242230",
+    cv.photo ? 135 : width,
+  );
+  if (cv.photo) y = Math.max(y, 50);
   section("PERFIL PROFESIONAL");
   text(cv.summary);
   section("FORMACIÓN ACADÉMICA");
